@@ -31,7 +31,7 @@ hal.uart.write("ATD*99#\r")
 var s = pppsess.sess_new()
 pppsess.sess_set_credentials(var s, "internet", "secret")
 pppsess.sess_set_ip(var s, 0, true)        // ask for an address and the DNS servers
-let _ = pppsess.sess_start(var s)
+pppsess.sess_start(var s)
 flush(var s)                                // write the Configure-Request
 loop
     let b = hal.uart.try_read_byte()
@@ -45,7 +45,7 @@ loop
             flush(var s)
     else
         hal.timer.delay_ms(1)
-        let _ = pppsess.sess_tick(var s, 1)
+        pppsess.sess_tick(var s, 1)
         flush(var s)
 ```
 
@@ -86,17 +86,18 @@ fn main() [io]
     pppsess.sess_set_credentials(var s, "internet", "secret")
     pppsess.sess_set_magic(var s, 0xCF2759C0)
     pppsess.sess_set_ip(var s, 0, true)
-    let _ = pppsess.sess_start(var s)
+    pppsess.sess_start(var s)
 
     var wire: pppframe.PppWire = Vec.new()
     let sent = pppsess.sess_tx(var s, var wire)
     println("${sent} ${wire.len()} ${s.phase}")   // true 37 1
 
+    // The 14 bytes fit the 1504 the information field holds.
     var req: pppframe.PppInfo = Vec.new()
     for b in [0x01, 0x01, 0x00, 0x0E, 0x01, 0x04, 0x05, 0xDC, 0x05, 0x06, 0x00, 0x00, 0x05, 0x43]
         let _ = req.push(b as u8)
     var from_peer: pppframe.PppWire = Vec.new()
-    let _ = pppframe.frame_encode(pppframe.PPP_P_LCP, var req, pppframe.opts_default(), var from_peer)
+    pppframe.frame_encode(pppframe.PPP_P_LCP, var req, pppframe.opts_default(), var from_peer)
     var ev = 0
     for i in 0..from_peer.len()
         ev = ev | pppsess.sess_rx_byte(var s, from_peer[i] as Int)

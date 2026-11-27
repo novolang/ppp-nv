@@ -5,6 +5,12 @@ All notable changes to ppp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1
+
+### Changed
+
+- The README fragment and program call `sess_start`, `sess_tick` and `frame_encode` without a binding.  The `push` calls that fill the request keep `let _ =` and carry a comment that says the bytes fit the information field.  No signature of the package changed.
+
 ## 0.1.0
 
 The first release.

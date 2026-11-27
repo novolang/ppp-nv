@@ -1,6 +1,6 @@
 [package]
 name        = "ppp-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "PPP for novo-lang over an asynchronous link, the modem path of a cellular module: the HDLC-like framing of RFC 1662 with its FCS, the Link Control Protocol and its option negotiation automaton (RFC 1661), IPCP with the DNS options (RFC 1332, RFC 1877), IPv6CP (RFC 5072), PAP and CHAP-MD5 as the client answers them, as a session a caller drives with the bytes of the serial port. Over buffers the caller owns, with no allocation and no serial port."
 license     = "Apache-2.0"
 stability   = "experimental"
