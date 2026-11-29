@@ -23,4 +23,4 @@ novo        = ">= 0.24.0"
 # package's own: the standard library's is a hex string and is not admitted at
 # the embedded tier, and the MD5 of crypto-nv is a dependency this package does
 # not need for one hash.
-crc-nv = { path = "../crc-nv" }
+crc-nv = "^0.1.7"
