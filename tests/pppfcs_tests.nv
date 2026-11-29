@@ -1,14 +1,7 @@
 // pppfcs_tests.nv — the frame check sequences of RFC 1662 Appendix C.
 //
-// What the tests hold the tables and the update functions to:
+// What the tests hold the update functions to:
 //
-//   - The 16-bit table is the one RFC 1662 prints as `fcstab`.  Its first
-//     entries are 0x0000, 0x1189, 0x2312, 0x329B, and its last is 0x0F78.
-//     Every entry is also recomputed here from the polynomial: the
-//     reflected constant is 0x8408, and the entry for index n is n shifted
-//     right eight times, exclusive-or the constant after each shift that
-//     dropped a one.  The 32-bit table is recomputed the same way from
-//     0xEDB88320.
 //   - The catalogue's check values for the nine ASCII characters
 //     "123456789": CRC-16/IBM-SDLC (the X.25 CRC) is 0x906E and CRC-32 is
 //     0xCBF43926.  The running register before the final complement is
@@ -45,36 +38,6 @@ fn test_the_constants_are_those_of_the_rfc() [io]
     test.assert_eq(pppfcs.PPP_FCS16_GOOD, 0xF0B8)
     test.assert_eq(pppfcs.PPP_FCS32_INIT, 0xFFFFFFFF)
     test.assert_eq(pppfcs.PPP_FCS32_GOOD, 0xDEBB20E3)
-
-@test
-fn test_the_16_bit_table_starts_and_ends_as_the_rfc_prints_it() [io]
-    test.assert_eq(pppfcs.FCS16_TABLE[0], 0x0000)
-    test.assert_eq(pppfcs.FCS16_TABLE[1], 0x1189)
-    test.assert_eq(pppfcs.FCS16_TABLE[2], 0x2312)
-    test.assert_eq(pppfcs.FCS16_TABLE[3], 0x329B)
-    test.assert_eq(pppfcs.FCS16_TABLE[255], 0x0F78)
-
-@test
-fn test_every_entry_of_the_16_bit_table_follows_from_the_polynomial() [io]
-    for n in 0..256
-        var v = n
-        for _i in 0..8
-            if (v & 1) == 1
-                v = (v >> 1) ^ 0x8408
-            else
-                v = v >> 1
-        test.assert_eq(pppfcs.FCS16_TABLE[n], v)
-
-@test
-fn test_every_entry_of_the_32_bit_table_follows_from_the_polynomial() [io]
-    for n in 0..256
-        var v = n
-        for _i in 0..8
-            if (v & 1) == 1
-                v = (v >> 1) ^ 0xEDB88320
-            else
-                v = v >> 1
-        test.assert_eq(pppfcs.FCS32_TABLE[n], v)
 
 @test
 fn test_the_16_bit_check_value() [io]

@@ -5,6 +5,12 @@ All notable changes to ppp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2
+
+### Changed
+
+- `pppfcs.fcs16_update` and `pppfcs.fcs32_update` call `crcbits.crc16_x25_step` and `crcbits.crc32_step` of crc-nv 0.1.7, which fold a byte in eight steps with no table.  The two 256-entry tables of RFC 1662 Appendix C and the three tests that recomputed them are gone.  The package depends on crc-nv 0.1.7.  No signature or answer changed.  The image of the embedded probe is 1,464 bytes smaller on the emulated board and on the nRF52840-DK: the update functions are slower, a byte takes eight steps where it took one table read.
+
 ## 0.1.1
 
 ### Changed

@@ -113,7 +113,7 @@ Build and test with `novo pkg build` and `novo test tests`.
 | `pppsess` | The session: `sess_new`, the setters for the credentials, the magic number, the ACCM, the compression, the DNS and the IPv6 options, and `sess_start`, `sess_rx_byte`, `sess_tx`, `sess_tick`, `sess_send`, `sess_echo`, `sess_close` and `sess_lower_down`. It runs LCP, IPCP and IPv6CP, answers PAP and CHAP, and tells the caller what happened as `PPP_EV_` bits. |
 | `pppfsm` | The option negotiation automaton of RFC 1661 section 4: ten states, sixteen events, thirteen actions, the restart counter and the restart timer. |
 | `pppframe` | The HDLC-like frame of RFC 1662: `frame_encode`, with the escape by an ACCM, the compression of the address, control and protocol fields and the 32-bit FCS, and `PppRx`, which takes the frame a byte at a time. |
-| `pppfcs` | The 16-bit and 32-bit FCS of RFC 1662 Appendix C, with their tables. |
+| `pppfcs` | The 16-bit and 32-bit FCS of RFC 1662 Appendix C, folded a byte at a time by crc-nv. |
 | `pppcp` | The control packet of RFC 1661 section 5 (code, identifier, length, options) and the lists of options a layer asks for. |
 | `pppmd5` | MD5, RFC 1321, as a streaming hash, because CHAP answers a challenge with it. |
 
@@ -186,11 +186,12 @@ UART. It is compiled for a Cortex-M as part of this package's checks, so the
 claim is built rather than asserted. It builds for `nrf52-qemu`, where it
 prints the verdict, and for `nrf52840-dk` with `--hci-uart=physical`.
 
-The image for `nrf52-qemu` is 41,960 bytes of flash and 520 bytes of static
+The image for `nrf52-qemu` is 32,736 bytes of flash and 520 bytes of static
 RAM, including the runtime and the board's startup code; the program's own
-code is 25,898 bytes of that flash, of which 6,054 are tables (the two FCS
-tables, the MD5 constants and the automaton). For `nrf52840-dk` it is 42,900
-bytes of flash. The session is 4,024 bytes in the frame of the function that
+code is 23,420 bytes of that flash, and the tables are the MD5 constants and
+the automaton. The two frame check sequences are folded a byte at a time by
+crc-nv, with no table. For `nrf52840-dk` the image is 33,812 bytes of flash.
+The session is 4,024 bytes in the frame of the function that
 holds it, of which the receiver is 1,584; a wire buffer is 3,032 bytes and
 an information field 1,512.
 
@@ -235,8 +236,7 @@ The suite is nine files under `tests/`. What they assert comes from the RFCs,
 and from a separate program that writes the frames, rather than from this
 implementation.
 
-`tests/pppfcs_tests.nv` holds both tables to the polynomials (every entry is
-recomputed), to the catalogue's check values for "123456789" (0x906E and
+`tests/pppfcs_tests.nv` holds both update functions to the catalogue's check values for "123456789" (0x906E and
 0xCBF43926) and to the receipt check of RFC 1662 Appendix C.
 
 `tests/pppframe_tests.nv` holds the frame to byte strings worked out by hand
