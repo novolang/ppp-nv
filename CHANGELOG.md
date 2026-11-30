@@ -5,6 +5,12 @@ All notable changes to ppp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.3
+
+### Changed
+
+- The `crc-nv` dependency is `^0.2.0`.  No code changed: `pppfcs` takes its check sequences from `crcbits`, which crc-nv 0.2.0 keeps.
+
 ## 0.1.2
 
 ### Changed
