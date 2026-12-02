@@ -5,6 +5,12 @@ All notable changes to ppp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.4 — 2026-12-02
+
+### Changed
+
+- `pppmd5` rotates a word of the MD5 round with `bits.rotate_left32`; the private `rotl` is gone. The word is already masked to 32 bits, so the answer is the same. No signature changed. The embedded probe is 32,372 bytes of text after and was 32,396 before. This release requires novo 0.26.10 or later.
+
 ## 0.1.3
 
 ### Changed

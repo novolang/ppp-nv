@@ -103,12 +103,6 @@ fn word(var m: ChapMd5, g: Int) -> Int []
     m.block[4 * g] as Int | (m.block[4 * g + 1] as Int << 8) | (m.block[4 * g + 2] as Int << 16)
         | (m.block[4 * g + 3] as Int << 24)
 
-// Rotate the 32-bit number `x` left by `s` bits, `s` from 1 to 31.
-@tier(embedded)
-@no_alloc
-fn rotl(x: Int, s: Int) -> Int []
-    ((x << s) | (x >> (32 - s))) & 0xFFFFFFFF
-
 // Mix the full block into the state and empty it.
 @tier(embedded)
 @no_alloc
@@ -135,7 +129,7 @@ fn transform(var m: ChapMd5) []
         a = d
         d = c
         c = b
-        b = (b + rotl(t, MD5_S[i])) & 0xFFFFFFFF
+        b = (b + bits.rotate_left32(t, MD5_S[i])) & 0xFFFFFFFF
     m.a = (m.a + a) & 0xFFFFFFFF
     m.b = (m.b + b) & 0xFFFFFFFF
     m.c = (m.c + c) & 0xFFFFFFFF

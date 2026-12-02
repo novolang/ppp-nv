@@ -1,6 +1,6 @@
 [package]
 name        = "ppp-nv"
-version     = "0.1.3"
+version     = "0.1.4"
 description = "PPP for novo-lang over an asynchronous link, the modem path of a cellular module: the HDLC-like framing of RFC 1662 with its FCS, the Link Control Protocol and its option negotiation automaton (RFC 1661), IPCP with the DNS options (RFC 1332, RFC 1877), IPv6CP (RFC 5072), PAP and CHAP-MD5 as the client answers them, as a session a caller drives with the bytes of the serial port. Over buffers the caller owns, with no allocation and no serial port."
 license     = "Apache-2.0"
 stability   = "experimental"
@@ -9,7 +9,7 @@ layer       = "core"
 tags        = ["ppp", "rfc1661", "rfc1662", "lcp", "ipcp", "ipv6cp", "pap", "chap", "modem", "cellular", "hdlc", "embedded", "sans-io", "no-alloc"]
 repository  = "https://github.com/novolang/ppp-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.24.0"
+novo        = ">= 0.26.10"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.
